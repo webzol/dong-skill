@@ -227,5 +227,6 @@ git push origin main
 
 ### 2026-12-11 茶科普贴图 Skill 入库
 
-- 将 TD 提供的 Markdown 整理为独立的 `tea-infographic-card-series/SKILL.md`。保留四张 3:4 水彩科普卡片的分工，明确「做贴图」「做图片」触发仅限茶题材，在茶稿对话中沿用当前茶名。
+- 将 TD 提供的 Markdown 整理为独立的 `tea-infographic-card-series/SKILL.md`。保留四张 3:4 水彩科普卡片的分工，按 TD 修订将触发词定为「小贴图」，仅限茶题材。
+- 独立茶图以图片文件交付，茶稿、排版及正文用图由 `/chamo` 处理。引用已有茶稿作为图片素材时，仍按独立图片交付。
 - 补充真实工序与标签核验，拆开通用示意与具体产地资料。仓库入口和 README 同步更新。本次提交 Skill 规则，实际出图待在后续茶图请求中验证。

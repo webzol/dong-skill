@@ -18,7 +18,7 @@ description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskil
 
 ## 路由规则（按顺序判定，命中即停）
 
-0. **茶类稿件或「茶模型」/ `/chamo`** → **wx 引擎**，先读 `commands/chamo.md`。默认版和备选均用茶模板 × `tea-atelier`。茶知识补写或审稿还须读 `engine-wx/references/tea-knowledge.md`。若输入是 Word/PDF，先提取内容再回到茶模板。维护茶类规则时只做所请求的维护。
+0. **茶类文章、正文配图或「茶模型」/ `/chamo`** → **wx 引擎**，先读 `commands/chamo.md`。默认版和备选均用茶模板 × `tea-atelier`。茶知识补写或审稿还须读 `engine-wx/references/tea-knowledge.md`。若输入是 Word/PDF，先提取内容再回到茶模板。仅请求茶主题「小贴图」时，使用独立的 `tea-infographic-card-series` 交付图片。维护茶类规则时只做所请求的维护。
 
 1. 用户**点名 wx 引擎的模板或主题名**——模板：`minimal-tech` / `cyber-card` / `terminal-code` / `hud` / `wechat-pai-essay`；主题：`minimal-light` / `minimal-dark` / `tech-blue` / `cyber-green` / `neon-purple` / `taobao-flash` / `wechat-pai` / `qianwen`；或要求「模板 × 配色自由组合 / 换模板 / 换配色」→ **wx 引擎**
 2. 输入是 **.docx 或 .pdf** → **design 引擎**（走其 format-normalize + extract_docx 流程）

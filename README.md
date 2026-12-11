@@ -22,7 +22,7 @@
 | Skill | 说明 | 版本 |
 |:---:|---|:---:|
 | [<b>gzh-skill/</b>](gzh-skill/) | 微信公众号文章排版（合并版）：Markdown / Word / PDF / 纯文本 → 可直接粘贴公众号编辑器的内联样式 HTML。统一入口内含两套引擎——**design 引擎**（主题组件库 + 主题生成器 + 校验脚本）与 **wx 引擎**（模板 × 主题 + 产出归档），按请求自动路由 | <b>v1.0.0</b> |
-| [tea-infographic-card-series](tea-infographic-card-series/SKILL.md) | 茶专用四张 3:4 水彩科普卡片。茶主题下说「做贴图」或「做图片」触发 | — |
+| [tea-infographic-card-series](tea-infographic-card-series/SKILL.md) | 茶专用四张 3:4 水彩科普卡片。用「小贴图」触发，独立交付图片 | — |
 
 > 2026-09-08 起，原 `gzh-design-skill/` 与 `wxskill/` 已合并为 `gzh-skill/`（两套引擎分别移入 `engine-design/` 与 `engine-wx/`）。合并决策见 [DEV_NOTES.md](DEV_NOTES.md)。
 
@@ -50,7 +50,7 @@ flowchart LR
 | 🖼 **配图体系** | 图内嵌正文对应位置、图下不写字；推文双语呈现（带图 = 高清截图 + 图下中文，纯文字 = 双语卡片）；超长图套可滑动容器；DPR≥2 高清，模糊图不交付 |
 | ✍️ **写稿口径库** | 按题材选写作口吻，每篇 1–2 种，默认一种+ 开篇样例 + 范文语料；官方 / 媒体 / 社区口径分开标注，参数附适用条件 |
 | ☀️ **每日 AI 热点流水线** | 触发词一喊：选题 → 信源核验 → 截图裁切 → 3 篇成稿 → 排版落盘 → 信源台账，全链路可回溯 |
-| 🍵 **茶内容专线** | 9 套茶模板 + 节气/节令元素五件套 + 茶知识核验口径，涉及茶自动调用 |
+| 🍵 **茶文章专线** | 茶模板、节令组件和茶知识核验口径，写茶稿和排版时调用 |
 
 ---
 
@@ -87,7 +87,7 @@ flowchart LR
 | 🤖 **AI 会话** | OpenCode · Claude Code · Codex · Cursor · Gemini CLI · Copilot · Windsurf（`AGENTS.md` / `SKILL.md` 自动读入） |
 | ⌨️ **斜杠命令** | `/gzh-skill` 排版 · `/zaobao` 每日热点 · `/chamo` 茶模型 |
 | 💬 **自然语言触发** | 「公众号排版」「gzh」「自动排版」「wechat-typesetting」「早报」「每日 3 篇」「茶模型」 |
-| 🍵 **茶科普卡片** | 在茶主题下使用「做贴图」或「做图片」，例如「给牛栏坑肉桂做贴图」 |
+| 🍵 **茶科普卡片** | 「给牛栏坑肉桂做一套小贴图」走独立图片。写茶稿、排版或给正文补图走「茶模型」 |
 | ⚙️ **脚本工具链** | `inject_images.py` 图文注入 · `wrap_preview.py` 包装复制按钮 · `validate_gzh_html.py` 合规校验 · `xshot.ps1` 高清截图 · `bands.py`/`crop.py` 裁切 · 主题生成器 · PIL 双语卡片合成 |
 | 💻 **平台** | Windows · macOS · Linux（一键安装 `install.ps1` / `install.sh`） |
 
