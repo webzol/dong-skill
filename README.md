@@ -22,6 +22,7 @@
 | Skill | 说明 | 版本 |
 |:---:|---|:---:|
 | [<b>gzh-skill/</b>](gzh-skill/) | 微信公众号文章排版（合并版）：Markdown / Word / PDF / 纯文本 → 可直接粘贴公众号编辑器的内联样式 HTML。统一入口内含两套引擎——**design 引擎**（主题组件库 + 主题生成器 + 校验脚本）与 **wx 引擎**（模板 × 主题 + 产出归档），按请求自动路由 | <b>v1.0.0</b> |
+| [tea-infographic-card-series](tea-infographic-card-series/SKILL.md) | 茶专用四张 3:4 水彩科普卡片。茶主题下说「做贴图」或「做图片」触发 | — |
 
 > 2026-09-08 起，原 `gzh-design-skill/` 与 `wxskill/` 已合并为 `gzh-skill/`（两套引擎分别移入 `engine-design/` 与 `engine-wx/`）。合并决策见 [DEV_NOTES.md](DEV_NOTES.md)。
 
@@ -86,6 +87,7 @@ flowchart LR
 | 🤖 **AI 会话** | OpenCode · Claude Code · Codex · Cursor · Gemini CLI · Copilot · Windsurf（`AGENTS.md` / `SKILL.md` 自动读入） |
 | ⌨️ **斜杠命令** | `/gzh-skill` 排版 · `/zaobao` 每日热点 · `/chamo` 茶模型 |
 | 💬 **自然语言触发** | 「公众号排版」「gzh」「自动排版」「wechat-typesetting」「早报」「每日 3 篇」「茶模型」 |
+| 🍵 **茶科普卡片** | 在茶主题下使用「做贴图」或「做图片」，例如「给牛栏坑肉桂做贴图」 |
 | ⚙️ **脚本工具链** | `inject_images.py` 图文注入 · `wrap_preview.py` 包装复制按钮 · `validate_gzh_html.py` 合规校验 · `xshot.ps1` 高清截图 · `bands.py`/`crop.py` 裁切 · 主题生成器 · PIL 双语卡片合成 |
 | 💻 **平台** | Windows · macOS · Linux（一键安装 `install.ps1` / `install.sh`） |
 
@@ -103,6 +105,9 @@ powershell -File dong-skill\gzh-skill\install.ps1       # Windows
 # 方式二：手动
 mkdir -p ~/.claude/skills
 cp -R dong-skill/gzh-skill ~/.claude/skills/gzh-skill
+
+# 另装茶科普贴图 skill
+cp -R dong-skill/tea-infographic-card-series ~/.claude/skills/tea-infographic-card-series
 ```
 
 安装后重启 AI 会话生效，详见 [gzh-skill/SKILL.md](gzh-skill/SKILL.md)。

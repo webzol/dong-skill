@@ -1,6 +1,6 @@
 # AGENTS.md — dong-skill（公众号排版 + 每日 AI 热点）
 
-本仓库是公众号排版 skill（`gzh-skill/`，两套引擎）及其产出目录。
+本仓库包含公众号排版 skill（`gzh-skill/`，两套引擎）、茶科普贴图 skill（`tea-infographic-card-series/`）及其产出目录。
 任何 AI 工具（OpenCode / Claude Code / Codex / Cursor / Gemini CLI）读到这里，都按以下约定工作。
 
 ## 〇、怎么生效（先读这一节）
@@ -86,6 +86,8 @@
 8. 预览 + 交付清单。
 
 ## 四、茶类内容（自动调用）
+
+说「做贴图」或「做图片」来制作茶图时，读取 [`tea-infographic-card-series/SKILL.md`](tea-infographic-card-series/SKILL.md)。有茶稿上下文就沿用当前茶题材。只给触发词且没有题材时先问茶名。明确是非茶题材时跳过本入口。
 
 **只要涉及茶，就不用问、直接走茶模板**：茶知识、茶文化、茶器、茶史、茶席、冲泡、存茶、茶叶、茶单，
 都算。显式指令是 **`茶模型`**（或 `/chamo`），效果相同。
