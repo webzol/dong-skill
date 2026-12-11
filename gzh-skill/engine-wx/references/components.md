@@ -41,6 +41,12 @@
 <p style="margin:0 0 18px;font-size:16px;line-height:1.8;color:{{text}};">重点用 <strong style="color:{{accent2}};">{{强调}}</strong> 提升</p>
 ```
 
+## 4b. 关键词芯片（minimal-tech × dongpro，2026-12-03 收束用量）
+
+规格：`background:#EEF0F7;color:#1F2F8F;font-size:13px;padding:2px 5px;margin:0 2px`，不要圆角，只标词，不要整段刷色，禁止橙色。
+
+不要用太多：一篇只给少数必须点名的词留底色，同一词不要反复刷，不能靠底色制造重点。判断句用短句加粗，不用芯片。
+
 ## 5. 引言 / 金句（引用块）
 
 ```html
@@ -74,6 +80,18 @@
 
 ```html
 <section style="height:1px;background:{{divider}};margin:30px 0;"></section>
+```
+
+正文中间若要用细线，仍用上面这条主题色分隔线。
+
+## 8b. 文末浅色渐变分割线（2026-12-02 用户定版，粘贴修正）
+
+每篇成稿正文末尾、最后一段之后必须加一条浅色渐变分割线，写入正文 HTML；默认声线和备选声线都加。颜色用与关键词芯片同系的 `#1F2F8F`（约 55% 透明度），两端淡出，中间保持浅色，不要做成饱和色块，禁止橙色。
+
+**必须用 `<hr>` + `height:1px` 的 CSS 渐变**，对标已发布成稿 https://mp.weixin.qq.com/s/FSmc77x094jWMeJUyo0yPg 。不要用空 `section` / 空 `p`（编辑器会吃掉空标签）；也不要把线做成过扁的 `<img>` 或写 `img` 的 `height:1px`（过小的图会当空图丢掉）。成稿 HTML 使用下方的内联样式示例。不要把账号名片或名片截图排进 HTML。只有用户明确要求存进「斜杠资源君」草稿箱时，才在微信编辑器里用系统自带的「插入账号名片」放在这条线下方；选中名片，把编辑器里的「段前距」设为 16，让卡片和分割线之间留出这段间距。不要用空标签撑开，也不要把这段间距写进 HTML，以免和段前距叠成双倍。不要再额外插一条后台自带分割线。
+
+```html
+<hr style="margin:0;border:none;height:1px;border-top:none;border-right:none;border-bottom:none;border-left:none;background:linear-gradient(to right, rgba(31,47,143,0) 0%, rgba(31,47,143,0.55) 15%, rgba(31,47,143,0.55) 85%, rgba(31,47,143,0) 100%);margin-top:28px;margin-right:0;margin-bottom:0;margin-left:0;padding:0;" />
 ```
 
 ## 9. 代码块
