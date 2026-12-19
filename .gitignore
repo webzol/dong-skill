@@ -2,6 +2,9 @@
 generated/
 .tmp-preview/
 
+# 独立维护的个人主页 Git 仓库
+/sites/creator-profile/
+
 # 安装产物 / 缓存 / 日志
 .claude/
 cache/

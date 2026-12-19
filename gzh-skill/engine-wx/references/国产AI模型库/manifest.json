@@ -1,0 +1,166 @@
+{
+  "library": "国产AI模型库",
+  "created_at": "2026-11-29T19:55:46+08:00",
+  "usage_policy": "only_when_user_specifies",
+  "usage_policy_zh": "只有用户当场指定用本库时才对照，不要默认套到所有国产模型（国模）稿上。",
+  "usage_policy_updated_at": "2026-11-29T20:00:00+08:00",
+  "articles": [
+    {
+      "slug": "国产-九歌乐享-一分钟设置让WorkBuddy聪明百倍",
+      "title": "1分钟简单设置3个功能，立刻让WorkBuddy聪明百倍",
+      "account": "九歌乐享",
+      "author": "九歌",
+      "byline": "九歌",
+      "publish_time": "2026-11-20T20:42:00+08:00",
+      "publish_time_label": "2026-11-20 20:42:00 Asia/Shanghai",
+      "url": "https://mp.weixin.qq.com/s/HevYEBkFwVr0FPxnMNKTiQ",
+      "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/DSZ9eibNm0lMKxZ5UG76dLeuLP7Ye5icibkHibWSHzun5iaJjmnvb7bqGnm25PpsTS7npmLGkx3hmaUgqKUoFP8KttxKCfd850yZbhvz0ibibVjZsQ/0?wx_fmt=jpeg",
+      "paragraph_count": 35
+    },
+    {
+      "slug": "国产-悦来爱折腾-三个PPT-Skill实现PPT自由",
+      "title": "这 3个神级 Skill，让我实现 PPT 自由，WorkBuddy、豆包工作都能用（附详细教程）",
+      "account": "悦来爱折腾",
+      "author": "悦来",
+      "byline": "悦来（正文自称「大家好，我是悦来」；og:article:author 为账号名「悦来爱折腾」）",
+      "publish_time": "2026-11-29T13:32:23+08:00",
+      "publish_time_label": "2026-11-29 13:32:23 Asia/Shanghai",
+      "url": "https://mp.weixin.qq.com/s/westFer42T6pj-yFNI8WRA",
+      "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/FO5a2ma7NYEzcxcc71qNdHA9iaBreoYNlzwGIBMibuVBjeBGmYCofBcQXUYqCbwK2KcbtkjYKHKGMGGpOE6km8bLK2CkJMicSwCVSQGK0LQIpY/0?wx_fmt=jpeg",
+      "paragraph_count": 80
+    },
+    {
+      "slug": "国产-WorkBuddy每日精选-WorkBuddy可替你给微信好友回消息",
+      "title": "重磅更新：WorkBuddy 可以替你给微信好友回消息了！",
+      "account": "Work-Buddy每日精选",
+      "author": "Work-Buddy每日精选",
+      "byline": "Work-Buddy每日精选（页面未另署个人作者名）",
+      "publish_time": "2026-11-27T19:16:40+08:00",
+      "publish_time_label": "2026-11-27 19:16:40 Asia/Shanghai",
+      "url": "https://mp.weixin.qq.com/s/RQYOGZYfZeg51bJcUWZ54g",
+      "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/W6AennsmlP4M0h7kznp0eXycG170aH5lm8gtMcGeBiaIlic2Rt6LH59JktKbRduKSh0dZGT79HoPY5Qgibian0ME1WacQqGAEiaYjGZcXbwhg9w8/0?wx_fmt=jpeg",
+      "paragraph_count": 64
+    },
+    {
+      "slug": "国产-产品笔记-腾讯WorkRally视频Agent实测",
+      "title": "腾讯新产品WorkRally上线，一个专做视频的Agent，实测被吓到",
+      "account": "产品笔记",
+      "author": "三哥",
+      "byline": "三哥",
+      "publish_time": "2026-11-29T18:08:25+08:00",
+      "publish_time_label": "2026-11-29 18:08:25 Asia/Shanghai",
+      "url": "https://mp.weixin.qq.com/s/Nxyfm-v_wL4Skzvq35_X8A",
+      "cover": "https://mmbiz.qpic.cn/mmbiz_jpg/6qMRRwaWJkA2nVA8Mic0HExLEKJXDv06JsdDAmyqPRia9x4zvoYAcn2fDVnoXBDianU5c4Z2FaxBnEeyhDlmy4fnaY3e28ibRAgxq7WPhqydQibI/0?wx_fmt=jpeg",
+      "paragraph_count": 167
+    },
+    {
+      "slug": "国产-产品笔记-WorkBuddy大更新插件与快速问答",
+      "title": "WorkBuddy大更新，新增插件、快速问答多个功能",
+      "account": "产品笔记",
+      "author": "三哥",
+      "byline": "三哥",
+      "publish_time": "2026-11-28T23:10:43+08:00",
+      "publish_time_label": "2026-11-28 23:10:43 Asia/Shanghai",
+      "url": "https://mp.weixin.qq.com/s/kWB_OFXEe9n7ODwvYv9DlA",
+      "cover": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/6qMRRwaWJkDa9uLlFewDuAWmMMCrwMcUqpycPAbsp1Kj8fsXwKZ8Wt3ePY9Qm4XaqT1IlLYA5uialicQHOsD1XtYXIowDWOCGAOgLVurN27Jg/0?wx_fmt=jpeg",
+      "paragraph_count": 61
+    }
+  ],
+  "files": [
+    {
+      "rel": "README.md",
+      "bytes": 77,
+      "sha256": "ee4387773a808057751c1afdbdb041a80f0a9fbfa016c88cf2a3225ab8710d1a"
+    },
+    {
+      "rel": "STYLE-NOTES.md",
+      "bytes": 3578,
+      "sha256": "ca2a74bdd4835bffe9e236b2b9770f98588b7430413b11c486309eb219dffa7f"
+    },
+    {
+      "rel": "corpus/国产-WorkBuddy每日精选-WorkBuddy可替你给微信好友回消息-body.txt",
+      "bytes": 9931,
+      "sha256": "835fd97f0ab0f21d082ec048f114adad26c1748c3a68f53d13bb7520e64bc18d"
+    },
+    {
+      "rel": "corpus/国产-WorkBuddy每日精选-WorkBuddy可替你给微信好友回消息-content.html",
+      "bytes": 24080,
+      "sha256": "ab109e308089c44409dbf9c24ea1a4d0c01a59161ff20c7d1d73728c7f0d41b9"
+    },
+    {
+      "rel": "corpus/国产-WorkBuddy每日精选-WorkBuddy可替你给微信好友回消息-style.json",
+      "bytes": 6928,
+      "sha256": "70edba37f19ba45936f114cf34ea77d74219bb2d22aedf54e8596c85885cbb25"
+    },
+    {
+      "rel": "corpus/国产-九歌乐享-一分钟设置让WorkBuddy聪明百倍-body.txt",
+      "bytes": 4261,
+      "sha256": "e0336a7bba64a8089d3d7cbff8bfdc29974ff492fbf3c1a1b52bfe0b48cdebd5"
+    },
+    {
+      "rel": "corpus/国产-九歌乐享-一分钟设置让WorkBuddy聪明百倍-content.html",
+      "bytes": 14508,
+      "sha256": "ec987afa3180d22f642211102c90b26a41848383565c72fec9a7bdcb9bfae52e"
+    },
+    {
+      "rel": "corpus/国产-九歌乐享-一分钟设置让WorkBuddy聪明百倍-style.json",
+      "bytes": 5856,
+      "sha256": "62ef676321f8939f3c202fa7a1351ff5c47096ff320997f93d3e3a0d6a398263"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-WorkBuddy大更新插件与快速问答-body.txt",
+      "bytes": 3803,
+      "sha256": "062542054c68046eed0a87acc0ebde9b49c8150111dc9d4621a1575b52a9850d"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-WorkBuddy大更新插件与快速问答-content.html",
+      "bytes": 37392,
+      "sha256": "6ed02140742cdacf7e5005dd829f132c67753c43c4326084d672a40f01a6e171"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-WorkBuddy大更新插件与快速问答-style.json",
+      "bytes": 7756,
+      "sha256": "eedd51f7300f778ee1944b905c374fefd19c8e8335fbbfefdd93b5824effc419"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-腾讯WorkRally视频Agent实测-body.txt",
+      "bytes": 10134,
+      "sha256": "ef26aea752192a49f885b6fb992120272ff7f157d8338726ca31361adc428491"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-腾讯WorkRally视频Agent实测-content.html",
+      "bytes": 64957,
+      "sha256": "648c94e2a45b2cf02f0f27da3324ac785ac20b69b4dac43c83f4c572a7bb1584"
+    },
+    {
+      "rel": "corpus/国产-产品笔记-腾讯WorkRally视频Agent实测-style.json",
+      "bytes": 15855,
+      "sha256": "1ca8ace0393272e07b52f1de1375abde3961784889b39d6ec2278db625681304"
+    },
+    {
+      "rel": "corpus/国产-悦来爱折腾-三个PPT-Skill实现PPT自由-body.txt",
+      "bytes": 9626,
+      "sha256": "d2305fc34d57014738a6f054da45bb4cd9a45ecfeae483c8022c72313392eefc"
+    },
+    {
+      "rel": "corpus/国产-悦来爱折腾-三个PPT-Skill实现PPT自由-content.html",
+      "bytes": 42798,
+      "sha256": "346c4042cace13f74c3eec6a0064ae0e2c6e0e53b3e08f7637c1d6cdcd68b5d9"
+    },
+    {
+      "rel": "corpus/国产-悦来爱折腾-三个PPT-Skill实现PPT自由-style.json",
+      "bytes": 9774,
+      "sha256": "b445ad0c4d41b17c90f05f5960c9c28402a3736bca784e6a1c43512e15d220df"
+    },
+    {
+      "rel": "index.md",
+      "bytes": 2909,
+      "sha256": "ed3ad63d45e40504618d254e66e4371c762a2e7a06ab8e8725403c08590a1a0f"
+    },
+    {
+      "rel": "writing-style-samples.md",
+      "bytes": 7122,
+      "sha256": "4cc8a73fbbda3798d76a6667df032be8e124776a32f8618096ab6098f1c1fcc6"
+    }
+  ]
+}
