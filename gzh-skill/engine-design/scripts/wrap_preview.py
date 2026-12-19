@@ -67,7 +67,36 @@ def share_images(content, original_sources, path):
     return "".join(parts)
 
 
-def render_picker(default_label, variants, content):
+ARTICLE_DIVIDER = (
+    '<hr style="border:0;height:1px;margin:24px 0 0;'
+    'background:linear-gradient(to right,transparent,rgba(31,47,143,0.55),transparent);">'
+)
+
+
+def read_body(path, article):
+    body = sanitize_style_quotes(path.read_text(encoding="utf-8-sig").strip())
+    if not body:
+        raise ValueError(f"{path} 没有正文。")
+    if re.search(r"</?template\b", body, re.I):
+        raise ValueError(f"{path} 请传入公众号正文片段。")
+    if not article:
+        return body
+    if "{{" in body or re.search(r"<(?:html|head|body|script|h1)\b", body, re.I):
+        raise ValueError(f"{path} 含占位符、整页标签、脚本或正文大标题。")
+    if any(not re.match(r"data:image/[^;,]+;base64,.+", src or "", re.I)
+           for src in ArticleImages(body).sources):
+        raise ValueError(f"{path} 图片须以 base64 内嵌。")
+    # 允许重打包规范分割线。保留正文内部的章节线，避免在末尾叠两条线。
+    trailing = re.search(r"<hr\b[^>]*>(?:\s*</section>)*\s*\Z", body, re.I)
+    if trailing:
+        if (not trailing.group().startswith(ARTICLE_DIVIDER)
+                or re.search(r"<hr\b[^>]*>(?:\s*</section>)*\s*\Z", body[:trailing.start()], re.I)):
+            raise ValueError(f"{path} 已有其他文末分割线，请移除末尾的 hr 再打包。")
+        return body
+    return body + "\n" + ARTICLE_DIVIDER
+
+
+def render_picker(default_label, variants, content, article=False):
     picker = '<div class="gzh-picker" role="group" aria-label="风格选择"><span class="gzh-picker-label">风格选择</span>\n'
     if not variants:
         return picker + f'<span class="gzh-current">{escape(default_label)} · 默认</span></div>', ""
@@ -82,11 +111,7 @@ def render_picker(default_label, variants, content):
     templates = []
     for index, (label, filename) in enumerate(variants, start=1):
         path = Path(filename)
-        variant = sanitize_style_quotes(path.read_text(encoding="utf-8-sig").strip())
-        if not variant:
-            raise ValueError(f"{path} 没有正文。")
-        if re.search(r"</?template\b", variant, re.IGNORECASE):
-            raise ValueError(f"{path} 请传入公众号正文片段。")
+        variant = read_body(path, article)
         labels.append(label)
         shared = share_images(variant, original_sources, path)
         templates.append(f'<template data-gzh-content="{index}">\n{shared}\n</template>')
@@ -113,13 +138,15 @@ def main():
         "--variant", action="append", nargs=2, metavar=("风格名称", "正文HTML"),
         help="添加一个按另一种写作风格撰写的正文",
     )
+    parser.add_argument("--article", action="store_true",
+                        help="新写或改写稿件，检查各版正文与图片并添加浅色渐变分割线")
     args = parser.parse_args()
 
     try:
-        content = sanitize_style_quotes(args.source.read_text(encoding="utf-8-sig").strip())
+        content = read_body(args.source, args.article)
         template = Path(__file__).resolve().parent.parent / "assets" / "preview-template.html"
         shell = template.read_text(encoding="utf-8")
-        picker, variants = render_picker(args.default_label, args.variant, content)
+        picker, variants = render_picker(args.default_label, args.variant, content, args.article)
         out_html = (
             shell.replace("{{TITLE}}", escape(args.title or args.source.stem))
             .replace("<!--GZH_PICKER-->", picker)

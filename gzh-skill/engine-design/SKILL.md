@@ -3,6 +3,8 @@ name: gzh-design
 description: 微信公众号文章排版引擎，将 Markdown 转换为可直接粘贴到公众号编辑器的 HTML。主题风格从 references/theme-index.md 注册的自定义主题库中选取，自动章节编号、关键词下划线标记、引言卡片、目录导航、代码块、图片/GIF、作者签名。支持 Markdown / Word(.docx) / PDF / 纯文本输入（非 Markdown 先自动归一化），也支持"一键自动排版"（自动推断结构+选主题），还支持根据用户描述/参考图生成自定义主题组件库并保存本地复用。触发场景：(1) 用户提到"公众号排版""公众号文章""微信排版""gzh"，(2) 用户想把文章（md/docx/pdf/纯文本）转成公众号 HTML，(3) 用户说"自动排版""一键排版"公众号内容，(4) 用户想为公众号排版"生成新主题/自定义风格/按这张图做一套组件库"。不用于生成普通网页/落地页/PPT（用前端或 PPT 类 skill）。
 ---
 
+> 下文自动编号、引言卡、标题、署名占位和互动引导仅限用户要求这些组件的主题排版，不自动添加到新稿或定稿。新写或改写先读 [写稿流程](../gzh-article.md)，定稿前逐版执行 [去 AI 味](../humanizer-gzh-zh/SKILL.md)。打包新稿用 --article，纯排版保留原文并省略该参数。
+
 # 公众号文章排版 Skill
 
 > 📦 本目录已并入 **gzh-skill**（仓库 `webzol/dong-skill`）的 **design 引擎**。统一入口与路由规则见上级目录 `gzh-skill/SKILL.md`；安装方式以 `gzh-skill/README.md` 为准。
@@ -21,7 +23,7 @@ description: 微信公众号文章排版引擎，将 Markdown 转换为可直接
 
 ### 1. 确定主题与写作风格
 
-读 [主题索引](references/theme-index.md) 的「适用场景」列。以用户指定或项目约定的主题做默认版，其余稿件按题材推荐主题，题材无明显倾向时用索引首个主题。各版共用所选主题。写稿时查 [写作风格库](../engine-wx/references/writing-style.md)，按题材选一个默认风格，可另写一个备选。纯排定稿交付原稿一版。
+读 [主题索引](references/theme-index.md) 的「适用场景」列。以用户指定或项目约定的主题做默认版，其余稿件按题材推荐主题，题材无明显倾向时用索引首个主题。各版共用所选主题。写稿时查 [写作风格库](../engine-wx/references/writing-style.md)，按题材写默认和备选两版，用户指定优先。纯排定稿交付原稿一版。
 
 - **用户明确要先看样式** → 可打开 [主题画廊](references/theme-preview.html) 查看样稿。
 - **用户明确只要一版** → 用所选主题生成单版。
@@ -95,7 +97,7 @@ description: 微信公众号文章排版引擎，将 Markdown 转换为可直接
 各版通过校验后，在当天日期目录 `generated/<YYYY-MM-DD>/` 打包一个成品 HTML。
 
 ```text
-python scripts/wrap_preview.py default.html final.html --default-label "新智元" --variant "量子位" alternate.html
+python scripts/wrap_preview.py default.html final.html --article --default-label "新智元" --variant "量子位" alternate.html
 ```
 
 在本引擎目录执行。有备选时传一次 `--variant`，同序图片打包时共享。单版传 `--default-label "风格名"`，省略 `--variant`。按统一入口的归档约定保留稿件源文件，交付目录每篇仅放成品。
@@ -174,5 +176,3 @@ python scripts/wrap_preview.py default.html final.html --default-label "新智�
 添加后在 `references/theme-index.md` 登记一行（主题名 / 主色 / 适用场景 / 组件库文件 / 正文下划线 CSS），并跑 `python3 scripts/component_lint.py .` 确认组件库无反模式（0 ERROR）。
 
 > 触发与主题选择的回归用例见 `references/eval-cases.md`（维护时用于回归核对，不影响单次生成）。
-
-

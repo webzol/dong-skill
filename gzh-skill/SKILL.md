@@ -1,13 +1,19 @@
 ---
 name: gzh-skill
-description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskill 两套引擎合并而成）。将 Markdown / Word(.docx) / PDF / 纯文本草稿转换为可直接粘贴进公众号编辑器、粘贴后样式不丢失的内联样式 HTML。内含两套引擎：design 引擎（主题组件库：9 套主题 + 主题生成器 + Python 校验脚本 + 一键复制预览页）与 wx 引擎（5 模板 × 8 主题自由组合 + 产出按日期归档）。触发场景：(1) 用户提到"公众号排版""公众号文章""微信排版""gzh""自动排版""一键排版""wechat-typesetting"，(2) 想把文章（md/docx/pdf/纯文本）转成公众号 HTML，(3) 想换模板/换配色/模板×主题组合，(4) 想生成自定义主题/按参考图做组件库。不用于生成普通网页/落地页/PPT。
+description: 微信公众号写稿、改稿、审稿、去 AI 味、早报与排版，支持 Markdown、Word、PDF 和纯文本、双风格切换、主题定制与一键复制。仅处理公众号相关任务。
 ---
 
 # 公众号排版 Skill（统一入口）
 
 把文章草稿变成「粘贴进微信公众号编辑器就能正常显示」的内联样式 HTML。
 
-本 Skill 由两套同方向的引擎合并而成，**本文件只做定位与路由（薄入口）**：选定引擎后必须 Read 该引擎的 SKILL.md，并严格按其流程执行；所有 HTML 一律取自引擎自带资产，不要凭记忆手写。
+本 Skill 由两套同方向的引擎合并而成，**本文件负责写稿与排版路由**：选定引擎后必须 Read 该引擎的 SKILL.md，并严格按其流程执行；所有 HTML 一律取自引擎自带资产，不要凭记忆手写。
+
+## 先判断任务
+
+- 写稿、改稿、快讯先读 [写稿流程](gzh-article.md) 和 [写作风格](engine-wx/references/writing-style.md)。排版前逐版执行 [去 AI 味](humanizer-gzh-zh/SKILL.md)，回核事实与引语。生成文章默认走 wx，用户指定引擎优先。
+- 只要求去 AI 味或审稿时直接读 [去 AI 味](humanizer-gzh-zh/SKILL.md)，按原稿处理，审稿只反馈问题。纯排定稿不改字、不扩成双版。规则维护不触发写稿。
+- 早报、今天的热点、每日 3 篇、按每日流程跑、/zaobao 或 Today's News 截图先读 [每日流程](engine-wx/DAILY_NEWS_WORKFLOW.md)。茶稿先读 [茶模式](commands/chamo.md)，保留茶稿口吻、主题与图注。
 
 ## 引擎一览
 
@@ -16,7 +22,7 @@ description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskil
 | design 引擎（原 gzh-design-skill，2026-09 同步至 9 套主题版） | `engine-design/` | 主题组件库：每套主题 = 一份完整组件库（9 套主题 + 主题生成器） | docx/PDF 输入归一化、章节自动编号、正文关键词下划线、`validate_gzh_html.py` 校验到 0 ERROR、带「复制」按钮的预览页 |
 | wx 引擎（原 wxskill v0.2.1） | `engine-wx/` | 模板 × 主题正交组合：5 版式骨架 × 8 色板，自由搭配 | 模板/配色随时可换、677px 宽度约束明确、`generated/<日期>/` 单文件归档（带「复制」按钮成品） |
 
-## 路由规则（按顺序判定，命中即停）
+## 排版路由规则（按顺序判定，命中即停）
 
 0. **茶类稿件或「茶模型」/ `/chamo`** → **wx 引擎**，先读 `commands/chamo.md`。默认版和备选均用茶模板 × `tea-atelier`。茶知识补写或审稿还须读 `engine-wx/references/tea-knowledge.md`。若输入是 Word/PDF，先提取内容再回到茶模板。维护茶类规则时只做所请求的维护。
 
@@ -24,7 +30,7 @@ description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskil
 2. 输入是 **.docx 或 .pdf** → **design 引擎**（走其 format-normalize + extract_docx 流程）
 3. 要求**生成新主题 / 自定义风格 / 按参考图做一套组件库** → **design 引擎**（theme-generator 工作流）
 4. 要求**产出归档**（generated/日期/ 目录）→ **wx 引擎**
-5. 其余情况（含「公众号排版」「自动排版」等无附加要求）→ **design 引擎**（校验闭环更严、文章化处理更全）
+5. 其余纯排版情况（含「公众号排版」「自动排版」等无附加要求）→ **design 引擎**（校验闭环更严、文章化处理更全）
 
 **冲突处理**：同时命中多条时，用户显式点名的优先；无法判定时用第 5 条默认。用户对路由选择有疑问时，说明「当前用的是 X 引擎（原因），可以换 Y 引擎重排」。
 
@@ -37,7 +43,7 @@ description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskil
 ## 成品风格选择
 
 - 各风格共用用户指定或项目约定的模板与主题。普通 wx 稿默认 `minimal-tech × dongpro`，茶稿按 `commands/chamo.md` 选茶模板并固定 `tea-atelier`。缺少已有偏好时，按正文题材确定适合的组合。
-- 按题材从写作风格库选 1–2 种口吻，总数含默认项。用户指定的风格优先，否则以最贴题的一种为默认。若有备选，用同一事实和图片另写一版正文，保持信源口径、图序和版式一致。纯排已定稿时保留原稿一个风格。每版先完成内联样式和兼容性检查，再打包。
+- 写稿、改稿默认交付两版，用户指定优先。两版口吻不同，事实、信源口径、配图、图序和版式一致。纯排已定稿时保留原稿一个风格。每版先完成内联样式和兼容性检查，再打包。
 - 用户明确要先看样式时，可打开 [design 主题画廊](engine-design/docs/gallery/index.html) 或 [wx 版式选择页](engine-wx/preview/selection.html)。用户明确只要一版时，按单版流程交付。
 
 ## 输出归档约定（两引擎文档已同步此约定，此处为总纲）
@@ -48,10 +54,10 @@ description: 微信公众号文章排版统一 Skill（由 gzh-design 与 wxskil
 2. **每篇交付一个 HTML 成品**。design 各版干净正文以 `validate_gzh_html.py` 校验到 0 ERROR 0 WARNING，wx 各版按 `engine-wx/references/wechat-compat.md` 逐项检查。校验通过后用统一预览脚本打包。
 
    ```text
-   python engine-design/scripts/wrap_preview.py default.html final.html --default-label "新智元" --variant "量子位" alternate.html
+   python engine-design/scripts/wrap_preview.py default.html final.html --article --default-label "新智元" --variant "量子位" alternate.html
    ```
 
-   有备选时传一次 `--variant`。同序图片在打包时共享。单版使用 `--default-label "风格名"`，省略 `--variant`。茶稿与本仓库稿件的各版正文源文件、图片映射和源图保留在稿件子目录，供后续修订。
+   有备选时传一次 `--variant`。同序图片在打包时共享。纯排定稿省略 --article。单版使用 `--default-label "风格名"`，省略 `--variant`。茶稿与本仓库稿件的各版正文源文件、图片映射和源图保留在稿件子目录，供后续修订。
 3. `generated/` 不入库：仓库根 `.gitignore` 已忽略该目录。
 4. 交付说明固定三句：浏览器打开成品并按需切换写作风格 → 点「复制到公众号」复制当前版 → 到公众号编辑器粘贴。正文含 `{{作者名}}` 等占位时提醒替换。
 

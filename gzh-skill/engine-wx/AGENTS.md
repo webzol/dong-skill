@@ -23,6 +23,8 @@
 
 ## 写作风格（写正文前必读）
 
+写改稿先读 ../gzh-article.md，排版前逐版执行 ../humanizer-gzh-zh/SKILL.md。
+
 只要任务不只是「照排已定稿的草稿」，而是要**写 / 改正文**，先读 `references/writing-style.md`：
 
 - `writing-style.md` —— §1 共用配方 + §2 题材选腔+ §3 各腔细则；
@@ -38,14 +40,14 @@
 当用户说 **`早报` / `今天的热点` / `每日 3 篇` / `按每日流程跑`**，或直接贴 X「Today's News」截图时：
 
 1. 读 `DAILY_NEWS_WORKFLOW.md`，严格按里面 9 个环节执行；
-2. 产出 **3 篇** AI 大模型热点文章，默认 `minimal-tech × dongpro`，每篇使用一个默认写作风格，可加一个同题材的备选口吻；
+2. 按 §1.2 选题，默认双风格。
 3. 配图必须**内嵌在对应正文位置**（`components.md` §13 样式），**图下不加任何文字**；
-   长截图优先切段；必须整张时用 §13c 可上滑长图（见 references/components.md）；
+   按正文栏宽和手机宽度查看含翻译、底衬的成图。短卡、多行文字和稍长图直接展示，只有过长、妨碍阅读的图才用 §13c 滑动框。已有渐变底不重复包裹。
 4. 图片获取用 `scripts/xshot.ps1`（Chrome headless + 普通 UA）→ `scripts/bands.py` 探内容块边界 → `scripts/crop.py` 裁；
    各站截图参数、裁剪坐标、落点约定见 `DAILY_NEWS_WORKFLOW.md` §3.5 / §3.6，**不要**用 `browser.*` 去开 x.com（连不上）；
-5. 组装时逐版注入和检查，再用 `engine-design/scripts/wrap_preview.py` 一次打包同稿各版，参数见每日流程 §6；
+5. 组装时逐版注入和检查，再用 `engine-design/scripts/wrap_preview.py --article` 一次打包同稿各版，参数见每日流程 §6；
 6. 落盘 `E:\WX\<YYYY-MM-DD>\`，并在 `generated/<date>/` 留一份备份；
-7. 写信源台账 `generated/<date>/sources.md`（结论/配图 ← URL + 页面位置），格式见 §7.1；
+7. 写信源台账 `docs/sources/<date>.md`（结论/配图 ← URL + 页面位置），格式见 §7.1；
 8. 交付三句用法，提示成品里切换后复制当前版，结尾标出默认写作风格；
 9. **铁律**：每次改完立刻 `git add -A` → `commit` → `push`，回复报 commit 短号，工作区不留未提交改动。
 
@@ -62,12 +64,12 @@
 - 没说方向先问一句「茶知识、茶文化，还是茶器？」，别猜。
 - 茶知识写作与审稿先读 `references/tea-knowledge.md`；维护技能不自动写稿。
 - 完整流程见 `../commands/chamo.md`；骨架在 `templates/`，主题在 `themes/tea-atelier.json`。
-- 茶稿守同一套硬规则：不放 h1、不放灰字导语、图下不写字、无边框圆角、文末无页脚、base64 单文件。
+- 茶稿守同一套硬规则：不放 h1、不放灰字导语、图注可选（§13a）、无边框圆角、文末仅加渐变线（§8b）、base64 单文件。
 
 **生效条件**：本目录不在工作区时规则不会自动读入（需 `install.ps1` 装成 skill，或把路径告诉 AI）；
 在本仓库里被唤醒但用户没给具体任务时，先问一句「跑今天的早报，还是排版某篇稿子？」。
 
-- 正文两端对齐：`text-align:justify;`（2026-10-31）。
+- 正文通常两端对齐，含长英文名称的段落和英文段落左对齐。
 - **字体名不加引号**（2026-11-25）：`font-family:Songti SC,STSong,SimSun,serif`。style 里出现 `'` 时，
   Muse / 公众号草稿箱 API 会清空整条 style，排版整体塌掉（手动粘贴看不出来）。`inject_images.py` /
   `wrap_preview.py` 已自动清理，`validate_gzh_html.py` 见到即报 ERROR。

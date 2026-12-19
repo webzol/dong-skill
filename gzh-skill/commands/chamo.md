@@ -34,7 +34,7 @@ argument-hint: "[茶稿路径或一句主题；也可只写『茶知识』『茶
 
 ## 硬规则
 
-1. 正文**不放 h1**（公众号标题栏已有）、**不放灰字导语**、文末**不加页脚、不加来源列表**；
+1. 正文**不放 h1**（公众号标题栏已有）、**不放灰字导语**、文末不加文字页脚和来源列表；
 2. 图**内嵌在对应正文位置**，`display:block;width:100%;max-width:100%;height:auto;margin:14px 0 20px;`，**无边框、无圆角**。可按 [组件库 §13a](../engine-wx/references/components.md#13a-茶稿图注可选) 在图下加一句简短图注，建议 10–24 字；
 3. 图片保留原始宽高比，长文字图按组件库 §13c 套滑动框；图片一律 base64，交付单文件 HTML（带右上角「复制到公众号」按钮）；
 4. 不用底色卡片、圆角、阴影；表头底色只允许 `#f7f3ea`。表格用满栏固定布局，单元格顶对齐、正文允许换行，普通单元格内边距为 `9px 7px`。建议两列或三列，四列及以上或说明较长时拆成两列参数表或正文条目；
@@ -46,7 +46,7 @@ argument-hint: "[茶稿路径或一句主题；也可只写『茶知识』『茶
 1. 读模板骨架：`gzh-skill/engine-wx/templates/<模板>.md`；主题：`themes/tea-atelier.json`；口吻：`gzh-skill/engine-wx/references/writing-style.md`；
 2. 生成或改写茶稿固定交付两种写作风格：按题材和用户指定选默认风格，写入 `generated/<date>/<slug>/body.html`，再从风格库选一种不同口吻，另写 `body-alt.html`。两版共用信源口径、事实、图片、图序、图注及同一茶模板和 `tea-atelier`，图片共用 `{{IMG_A}}` 等占位符。仅为定稿排版时保留原稿一版；
 3. 配图放 `generated/<date>/<slug>/img/`，写 `images.json`；
-4. 各版文本按校验器要求包 `<span leaf="">`，逐版先校验、再用 `inject_images.py --allow-missing-captions` 注入图片、再校验注入后的正文。全部通过后按 [统一打包流程](../SKILL.md) 用 `wrap_preview.py` 一次打包。双风格使用 `--default-label "默认风格名" --variant "备选风格名" <已注图的备选正文>`，打开显示默认版，点击切换查看并复制当前版；
+4. 新写或改写先读 gzh-article.md，按 humanizer-gzh-zh/SKILL.md 逐版润色回核，保留茶名、工艺、参数和适用条件。各版文本按校验器要求包 `<span leaf="">`，逐版先校验、再用 `inject_images.py --allow-missing-captions` 注入图片、再校验注入后的正文。全部通过后按 [统一打包流程](../SKILL.md) 用 `wrap_preview.py` 一次打包。新写或改写加 --article，纯排版省略。双风格使用 `--default-label "默认风格名" --variant "备选风格名" <已注图的备选正文>`，打开显示默认版，点击切换查看并复制当前版；
 5. 落盘 `E:\WX\<YYYY-MM-DD>\`，备份 `generated\<date>\<slug>\`；
 6. 台账 `docs/sources/<date>-<slug>.md`（事实出处、适用条件、配图来源与修订记录），在 `docs/sources/<date>.md` 链接；保留 `body.html`、`images.json` 和源图用于后续改稿，交付目录只放成品；
 7. `git add` → `commit` → `push`，回复报 commit 短号；

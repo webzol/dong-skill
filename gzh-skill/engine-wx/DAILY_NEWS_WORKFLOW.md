@@ -1,14 +1,14 @@
 # 每日 AI 热点写作流程（DAILY NEWS WORKFLOW）
 
 > 这是**跨模型、跨电脑**的固定作业流程。任何读到本目录的 AI（Claude Code / Codex / Cursor / OpenCode / Gemini CLI …）
-> 都按此文件执行「每天 3 篇 AI 大模型热点文章」的活。
+> 先读 ../gzh-article.md。选题篇数见 §1.2，快讯见 §0.3，逐版去 AI 味和组装见 §6。
 > 触发词：`早报` / `今天的热点` / `每日 3 篇` / `按每日流程跑` / 用户直接贴 X「Today's News」截图。
 
 ---
 
 ## 0. 一次交付的定义
 
-**产出 3 篇**，每篇含 1–2 种写作风格，标出一个默认风格，全部落到 `E:\WX\<YYYY-MM-DD>\`：
+默认一篇，明确要求「每日 3 篇」时按三篇模式。每篇默认两版，预览落到 E:\WX\<YYYY-MM-DD>\。
 
 | 项 | 规格 |
 |---|---|
@@ -17,7 +17,7 @@
 | 主题 | `dongpro`（默认，同上） |
 | 配图 | 每篇 2–5 张（证据特别多可到 6，再多就拆篇），**内嵌在对应正文位置**，不堆文末 |
 | 图注 | 普通配图**不写**（2026-10-30）。**例外**：§13c 可滑动长图**框外下方** 12px 引导行「短说明 · 往下划…」（旧版「↑ 上滑」灰字已废，见 components.md §13c） |
-| 资源 | 单文件 HTML，图片一律 `data:image/png;base64,...` |
+| 资源 | 单文件 HTML，图片用原格式的 base64 data URI，按原图使用 PNG、JPEG 或 WebP |
 | 外壳 | `wrap_preview.py` 打包同稿各版，打开成品即可切换并复制当前版 |
 | 归档 | 同时存一份 `E:\dong-skill\generated\<date>\`（gitignored） |
 
@@ -54,15 +54,15 @@
 |---|---|
 | 内容范围 | **只写用户给定链接 / 截图里的事实，不掺别的选题**，每条素材都同步进正文 |
 | 篇幅 | 600–1000 汉字（快讯，非 900–1600 标准篇） |
-| 事实核验 | **降级：跳过 websearch 复现**；只用素材内事实，全部标社区 / 未官宣口径，写明无官方动作；不引用素材外数字 |
+| 事实核验 | 仅用所给素材，不另搜背景。按真实出处区分个人、社区、媒体和官方，不从材料缺失推断官方没有动作。 |
 | 配图 | **高清图片 + 高清截图两类齐全（铁律，2026-11-18 重申，快讯不豁免）**：带媒体推文 og:image 原图直取（`?format=jpg&name=orig`）；纯文字推文 DPR≥2 高清截图（说话部分）或双语卡片；同一条推文不重复放原图+截图；成品图合计 ≤6 张；长图铁律照旧 |
 | 双语 | **照 §3.6 全套执行，不豁免**：英文推文截图 / 卡片一律上英下中，纯英文没翻译的图不交付；限时只压缩 websearch 与篇幅，不压缩图与翻译 |
-| 腔调与版式 | `writing-style.md` §2「快讯」行：新智元腔短句砸场；默认 `minimal-tech × dongpro` |
+| 腔调与版式 | 用户说快讯时默认快讯、备选新智元；按 ../gzh-article.md §4 选腔，默认 minimal-tech × dongpro |
 | 不减的工序 | 串行组装（各版注入 → 一次打包）、质检四查、台账 `docs/sources/<date>.md`、**commit + push** 一条不少 |
 
 ---
 
-## 1. 选题（每天 3 条）
+## 1. 选题
 
 ### 1.1 信源清单（每天就抓这些站）
 
@@ -79,7 +79,7 @@
 | 第三方榜 ○ | `lmarena.ai`、`artificialanalysis.ai`、`swebench.com`、`terminalbench.com` | 榜单表格 | 独立复现分数（有则加分） |
 | 社区 △ | `reddit.com/r/LocalLLaMA`、`news.ycombinator.com`、X 普通用户推文 | 高赞评论 | 争议点、质疑（必须标「社区」） |
 
-★ 官方＝可直接写进正文；○ 媒体＝标「据 XX 报道」；△ 社区＝标「未官宣 / 传言」。
+官方声明按原文，负责人和员工个人发言分别归属个人，媒体与社区说明具体来处和证据边界。
 
 检索句式（explore 登录墙绕不过，用这个复现头条）：
 
@@ -94,7 +94,9 @@ websearch: "<产品名> pricing change <月份> <年份>"
 
 ### 1.2 选题规则
 
-- 只取 **AI 大模型 / Agent / 编程工具 / 算力定价** 相关；
+- 早报、今天的热点、按每日流程跑、/zaobao 或 Today's News 截图默认一篇。按可核验的 X 总热搜第 1、2、3 名顺序，取首个模型话题。前三均无模型话题时回复「今早热搜前三条都没有模型话题，今天先不写」。看不到排名时说明无法核实，请用户提供前三截图，不能把无法读取当成没有话题。
+- 用户给定线索并明确要求写稿时直接按指定素材处理，不要求先入榜。
+- 明确要求「每日 3 篇」时按 §1.1 从可靠来源选三条模型相关热点，不受前三限制。
 - 3 篇不重复角度：**1 篇发布/泄露类 + 1 篇开源模型类 + 1 篇价格/额度类** 是常见最优组合；
 - 有官方页面（blog / help center / Hugging Face 模型卡）的优先，纯社区传言最多 1 篇，且必须写清置信度。
 
@@ -102,13 +104,13 @@ websearch: "<产品名> pricing change <月份> <年份>"
 
 ## 2. 事实收集铁律
 
-1. **不编数字**。没查到的就不写；写"未公开"。
-2. 区分三类口径并显式标注：
+1. **不编数字**。没查到的就不写，不能据此断定未公开。
+2. 在正文中自然交代来源，负责人或员工个人发言只归属本人，另区分以下来源。
    - 官方公告 / help center（最高）
    - 媒体转述（中）
-   - 社区泄露、截图、传言（低，必须写"未官宣"）
-3. 自报 benchmark 一律注明"官方自报，无第三方复现"。
-4. 每篇结尾给 1–3 个可点击来源链接（官方优先）。
+   - 社区泄露、截图、传言（低，说明出处与证据限度）
+3. 自报 benchmark 说明测试方与条件；第三方复现情况单独核实，不能默认没有复现。
+4. 来源链接写入 §7.1 信源台账，正文结尾不列来源。
 5. 日期、价格、倍数、上下文长度这类硬数字，写前进原文核对一遍。
 
 ---
@@ -221,12 +223,12 @@ python .\scripts\bands.py "$env:TEMP\opencode\nb_hf_tall.png" 80 770
 | 阶段 | 路径 | 是否交付 |
 |---|---|---|
 | 原始整页截图 | `%TEMP%\opencode\<name>.png` | 否，可随时清 |
-| 裁好的配图 | `%TEMP%\opencode\<name>.png` | 否，注入后即删 |
-| 正文 + `{{IMG_*}}` 占位符 | `E:\dong-skill\generated\<date>\<slug>-body.html` | 否，组装后删 |
-| 图片映射 | `generated\<date>\<slug>-images.json` | 否，组装后删 |
+| 裁好的配图 | generated/<date>/<slug>/images/ | 否，留存供修订 |
+| 各版源稿 | generated/<date>/<slug>/body*.html | 否，留存供修订 |
+| 图片映射 | generated/<date>/<slug>/images.json | 否，留存供修订 |
 | 信源台账 | `E:\dong-skill\docs\sources\<date>.md` | **是**（入库，供下次复用） |
-| 成品 | `E:\WX\<date>\<标题>.html` | **是** |
-| 成品备份 | `generated\<date>\<标题>.html` | 否（gitignored） |
+| 成品 | `E:\WX\<date>\<标题>_预览.html` | **是** |
+| 成品备份 | generated/<date>/<标题>_预览.html | 否（gitignored） |
 
 ---
 
@@ -245,18 +247,18 @@ python .\scripts\bands.py "$env:TEMP\opencode\nb_hf_tall.png" 80 770
   对比表或左竖线列表
 <h2>再一段短钩子</h2>
   适用 / 不适用 两张卡片；判断 + 置信度边界写在正文，不写进标题
-<p>（文末不加页脚、不加来源列表，最后一句写完就结束）</p>
+<!-- 最后一句后不加文字页脚或来源列表，由 --article 添加分割线。 -->
 ```
 
-写作口吻：**一律读 `references/writing-style.md`（唯一出处，不再维护第二套）**——§2 按题材选腔，套 §1 共用配方 + §3 该腔细则；开篇样例见 `references/writing-style-samples.md`，语料在 `references/writing-style-corpus/`。先硬事实后解读，不编数字/日期；软消息标「社区 / 截图 / 未官宣」。
+写作口吻：**一律读 `references/writing-style.md`（唯一出处，不再维护第二套）**——§2 按题材选腔，套 §1 共用配方 + §3 该腔细则；开篇样例见 `references/writing-style-samples.md`，语料在 `references/writing-style-corpus/`。先硬事实后解读，不编数字/日期；社区消息交代来源与证据边界。
 
-**硬禁令（重复强调）**：开篇不插灰字导语、不堆清单（硬事实放背景段或清单段）；h2 短钩子不点题、不带「一、二、三、」；标题只写在公众号标题栏 / 文件名，**成稿 HTML 正文禁止再放 `h1`**。
+**硬禁令（重复强调）**：开篇不插灰字导语、不堆清单（硬事实放背景段或清单段）；h2 用结论短句、不带「一、二、三、」；标题只写在公众号标题栏 / 文件名，**成稿 HTML 正文禁止再放 `h1`**。
 
 ---
 
 ## 5. 排版规范（不可省）
 
-为「斜杠资源君」写稿时，按 `references/writing-style.md` §1.1 在各版原创分析中写入文字指纹并留存本地对照。组装时逐版检查对应的两句原文。
+正文中文文本用 `<span leaf="">` 包裹。为「斜杠资源君」新写科技稿时，按 references/writing-style.md §1.1 在各版原创分析中写入文字指纹并留存本地对照，润色后逐版检查。
 
 1. 读 `references/wechat-compat.md`（内联样式、禁 flex/grid/position/var）。
 2. 读 `references/components.md` §13 配图块（**唯一允许的图片样式**）：
@@ -265,9 +267,9 @@ python .\scripts\bands.py "$env:TEMP\opencode\nb_hf_tall.png" 80 770
 <img src="{{IMG_X}}" style="max-width:100%;width:100%;display:block;margin:14px 0 20px;box-sizing:border-box;" alt="..."/>
 ```
 
-图下**不加图注**（2026-10-30；§13c 滑动长图的框外引导行除外）。`inject_images.py` 的一图一注校验因此需要加 `--allow-missing-captions`。
+普通稿图下**不加图注**（2026-10-30；§13c 滑动长图的框外引导行除外）。`inject_images.py` 的一图一注校验因此需要加 `--allow-missing-captions`。
 
-**长图一律滑动，不整张展示（铁律，2026-11-17 用户定版）**：成品图显示高度超过约 2.5 屏（≈2000px）或高宽比 > 4 的，一律套 `references/components.md` §13c 可滑动长图框（`height:320px` + `overflow-y:scroll` + 引导行，**禁渐隐 mask，2026-11-22 用户定版**），矮图直展不套框；**竖排多行文字类长图（还原截图 / 长推文全文 / 榜单列表）一律套滑动框，不看阈值（2026-11-22 用户点名）**；**滑动框一律包同款渐变底衬（2026-11-22 用户定版）**：wrapper `padding:18px` + `linear-gradient(to right,#8f94fb,#4e54c8)`，引导行放 wrapper 内白字 `#ffffff`（规格以 `components.md` §13c 为准）；**不套框整张铺开的长图不得交付**，套了框的交付前必须做下方滑动自测。
+**按成图判断**：按 ../gzh-article.md §6 在手机和正文宽度查看。多行、短卡、稍长图直接展示，仅妨碍阅读的超长图用 references/components.md §13c，已有渐变底不重复叠加。
 
 **§13c 滑动自测（2026-11-01 定，2026-11-22 更新）**：凡使用可上滑长图，交付前必须在预览页里对容器做真实滑动自测——确认裁切生效、渐变底衬内白字引导行可见、能滑到图底看完完整内容。自测未过不得交付。
 
@@ -284,7 +286,7 @@ python .\scripts\bands.py "$env:TEMP\opencode\nb_hf_tall.png" 80 770
 
 ## 6. 组装（串行，别并行）
 
-按题材从写作风格库选 1–2 种口吻，总数含默认项。用户指定的风格优先，否则以最贴题的一种为默认。若有备选，用同一事实和图片另写一版正文，保持信源口径、图序和版式一致。纯排已定稿时保留原稿一个风格。各版分别检查 §5 的排版规则。使用同一份 `images.json` 注入，检查各版图片与正文完整后一次打包，成品内共享图片资源。
+默认两版，使用同一份 images.json，保证事实、来源、图片及图序一致。排版前逐版读 [去 AI 味](../humanizer-gzh-zh/SKILL.md) 完成四步润色与回核，保留不同口吻及文字指纹。长英文所在段左对齐，不用 inline-block 或 nowrap。检查各版后一次打包，--article 自动加文末渐变线。
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
@@ -296,13 +298,17 @@ if ($LASTEXITCODE -ne 0) { throw '默认版图片注入失败' }
 python .\scripts\inject_images.py body-alternate.html images.json out-alternate.html --allow-missing-captions
 if ($LASTEXITCODE -ne 0) { throw '备选版图片注入失败' }
 
-# 逐版检查注入后的完整正文，再用实际写作风格名填入标签
-python ..\engine-design\scripts\wrap_preview.py out.html final.html --default-label "新智元" --variant "量子位" out-alternate.html
+# 每版均检查正文和图片，校验通过后再打包
+foreach ($body in @('out.html', 'out-alternate.html')) {
+    python ..\engine-design\scripts\validate_gzh_html.py $body
+    if ($LASTEXITCODE -ne 0) { throw "正文校验失败 $body" }
+}
+python ..\engine-design\scripts\wrap_preview.py out.html final.html --article --default-label "新智元" --variant "量子位" out-alternate.html
 if ($LASTEXITCODE -ne 0) { throw '预览打包失败' }
 Remove-Item -LiteralPath out.html, out-alternate.html
 ```
 
-双风格按上例打包。单风格只注入并校验默认正文，使用 `wrap_preview.py out.html final.html --default-label "实际风格名"`。
+用户只要单版新稿时省略 --variant 及备选文件。纯排定稿仅处理原稿并省略 --article。
 
 `images.json` 形如 `{"{{IMG_A}}": "C:\\path\\a.png", "{{IMG_B}}": "C:\\path\\b.png"}`。
 PowerShell 5.1 用 `Set-Content -Encoding UTF8` 写出来会带 BOM，脚本已用 `utf-8-sig` 读，不用手改。
@@ -329,8 +335,8 @@ Get-ChildItem <dir>                        # 交付目录只留最终成品
 
 ## 7. 归档与交付
 
-- 成品：`E:\WX\<YYYY-MM-DD>\<标题>.html`（用户主目录，按日期分文件夹）
-- 备份：`E:\dong-skill\generated\<YYYY-MM-DD>\<slug>.html`（gitignored，不入库）
+- 成品：`E:\WX\<YYYY-MM-DD>\<标题>_预览.html`（用户主目录，按日期分文件夹）
+- 备份：generated/<日期>/<标题>_预览.html（gitignored）
 - **文件名规范**：标题里**禁用全角「：」「／」和半角 `/ \ : * ? " < > |`**；
   冒号改「 · 」或「 - 」，斜杠改「／→ · 」。原因：全角冒号会让预览面板打不开文件。
   例：`OpenAI 把 Pro 200 的 Codex 额度砍半 - 10 月 30 日起 20 倍变 10 倍.html`
@@ -375,7 +381,7 @@ Get-ChildItem <dir>                        # 交付目录只留最终成品
 Agent 无法自行定时唤醒，但可以做到"一句话启动"：
 
 - 用户在 OpenCode / Claude Code 里发一句 **`早报`** 或 **`按每日流程跑`**；
-- Agent 立刻：选题 → 抓图 → 写 3 篇 → 排版 → 落盘 `E:\WX\<今天>\` → 预览 → 报交付清单。
+- Agent 立刻：选题 → 抓图 → 按 §1.2 写稿 → 排版 → 落盘 `E:\WX\<今天>\` → 预览 → 报交付清单。
 
 可选（用户机器上做一次）：Windows 任务计划程序每天 08:30 打开编辑器并预建当天目录，
 脚本见 `scripts/daily_prep.ps1`（只建目录、不生成内容）。

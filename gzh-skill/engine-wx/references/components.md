@@ -76,6 +76,14 @@
 <section style="height:1px;background:{{divider}};margin:30px 0;"></section>
 ```
 
+## 8b. 公众号成稿文末分割线
+
+新写、改写稿件由 engine-design/scripts/wrap_preview.py 的 --article 在各版正文末尾加一次。样式以脚本中的 ARTICLE_DIVIDER 为准。源稿无需手写。只排定稿、仅改标题或重发旧稿时不主动补线。不要将名片或文字页脚写入 HTML。
+
+```html
+<hr style="border:0;height:1px;margin:24px 0 0;background:linear-gradient(to right,transparent,rgba(31,47,143,0.55),transparent);">
+```
+
 ## 9. 代码块
 
 ```html
@@ -164,7 +172,7 @@
 ## 13c. 可滑动长图（2026-11-05 定版 · 对齐范文）
 
 > 范文：https://mp.weixin.qq.com/s/pTY1Wm0eFdbWX4XbfomHBA（mdnice 长图滑动）
-> 适用：整张 Help / changelog / 官帖全文 / 榜单等**过高**的图；矮图仍用 §13 直展，不要套滑动框。
+> 按正文栏宽与手机宽度检查含翻译和底衬的最终高度。仅对确实妨碍阅读的超长图使用此框，多行文字、短卡或超过 320px 本身都不是触发条件。已有渐变底的图不要重复套底。
 > 交付前必须自测：框内能滑、能滑到图底看完（2026-11-22 起渐隐已禁用，不再查渐隐）。
 
 ```html

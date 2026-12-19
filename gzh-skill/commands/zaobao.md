@@ -1,22 +1,10 @@
 ---
-description: 跑今天的每日 AI 热点（3 篇）——选题、抓图、写稿、排版、落盘
-argument-hint: "[可选：3 条头条线索，或要排版的稿件路径]"
+description: 每日 AI 热点，默认按热搜前三选一篇，明确要求每日 3 篇时写三篇
+argument-hint: "[可选：每日 3 篇、榜单截图或线索]"
 ---
 
-读 `gzh-skill/engine-wx/DAILY_NEWS_WORKFLOW.md`（不在仓库里时用安装目录下的同名文件），
-严格按 9 个环节执行「每日 AI 热点」：
+以仓库或安装目录的 gzh-skill/ 为根，先读 gzh-article.md 与 engine-wx/DAILY_NEWS_WORKFLOW.md，执行每日流程。
+选题按 §1.2，快讯按 §0.3。默认双风格，排版前逐版执行 humanizer-gzh-zh/SKILL.md，按 §6 注图、校验和打包，按 §7 归档、登记来源并交付。
 
-1. 选 3 条 AI 大模型热点（发布/泄露 + 开源模型 + 价格额度 各一条最稳）；信源清单见 §1.1；
-2. 用 websearch 复现可核验事实，不编数字，标注官方 / 媒体 / 社区三类口径；
-3. 配图：`scripts/xshot.ps1`（本机 Chrome headless + 普通 UA）→ `bands.py` 探边界 → `crop.py` 裁；
-   参数与坐标见 §3.5，**不要**用浏览器工具开 x.com；
-4. 写稿：**先读 `gzh-skill/engine-wx/references/writing-style.md` 定腔调**，开篇样例见 `writing-style-samples.md`；
-   每篇 900–1600 汉字，图 2–5 张，**图下不加文字**；开头不写时间、不放灰字导语块；小标题用结论短句不用问句；
-5. 排版默认用 `minimal-tech × dongpro`，每篇写一个默认风格，可另写一个备选口吻。正文直接开篇，小节标题 17px；
-6. 各版注入并检查同一批图片，按 §6 一次打包同稿备选；
-7. 落盘 `E:\WX\<YYYY-MM-DD>\`，备份 `generated\<date>\`，台账写 `docs\sources\<date>.md`；
-8. 文件名禁用全角「：」「／」；
-9. 交付三句用法。打开成品按需切换写作风格 → 点「复制到公众号」→ 公众号编辑器粘贴。结尾写实际默认写作风格，并附文件、大小、图数、字数。
-
-用户这次给的线索：
+用户参数：
 $ARGUMENTS
